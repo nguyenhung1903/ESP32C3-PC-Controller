@@ -21,6 +21,9 @@ void setup() {
         return;
     }
 
+    File root = LittleFS.open("/");
+
+
     // Hardware
     initLED();
     initRelay();
