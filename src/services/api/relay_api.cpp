@@ -3,6 +3,7 @@
 
 #include "../../modules/relay/relay.h"
 #include "../../configs/esp.h"
+#include "../../configs/config.h"
 
 static void getRelays(WebServer& server) {
     JsonDocument doc;
@@ -82,13 +83,13 @@ void pressRelay(WebServer& server, int relayId) {
     }
 
     // Press relay
-    digitalWrite(RELAY1_PIN, HIGH);
+    digitalWrite(RELAY1_PIN, RELAY_ON);
     relay1Held = true;
 
     delay(duration);
 
     // Release relay
-    digitalWrite(RELAY1_PIN, LOW);
+    digitalWrite(RELAY1_PIN, RELAY_OFF);
     relay1Held = false;
 
     JsonDocument response;
@@ -126,7 +127,7 @@ void updateRelay(WebServer& server, int relayId) {
 
     if (relayId == 2) {
         relay2State = state;
-        digitalWrite(RELAY2_PIN, state ? HIGH : LOW);
+        digitalWrite(RELAY2_PIN, state ? RELAY_ON : RELAY_OFF);
     } else {
         server.send(400, "application/json",
                     R"({"success":false,"message":"Relay does not support PUT"})");
