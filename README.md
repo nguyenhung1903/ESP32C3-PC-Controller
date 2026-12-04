@@ -154,7 +154,7 @@ ESP32-PC-Power-Panel/
 │       ├── web/
 │       └── api/
 │
-└── www/
+└── data/
     ├── index.html
     ├── css/
     │   └── style.css
