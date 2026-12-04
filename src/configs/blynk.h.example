@@ -1,0 +1,17 @@
+#define BLYNK_TEMPLATE_ID   ""
+#define BLYNK_TEMPLATE_NAME ""
+#define BLYNK_AUTH_TOKEN    ""
+
+// In log cua thu vien Blynk ra Serial de de debug (co the xoa dong nay)
+#define BLYNK_PRINT Serial
+// =========================
+// Blynk virtual pins
+// =========================
+// V0 - Value Display : hien thi trang thai PC (ON / OFF / Unplugged)
+// V1 - Button (Push)  : nhan de bat PC (giu ngan, RELAY1_DEFAULT_HOLD_MS)
+// V2 - Button (Push)  : nhan de ep tat PC (giu 5000ms)
+// V3 - Switch          : bat/tat relay 2 (quat / led)
+#define BLYNK_VPIN_PC_STATUS   V0
+#define BLYNK_VPIN_POWER_PRESS V1
+#define BLYNK_VPIN_FORCE_SHUT  V2
+#define BLYNK_VPIN_FAN_SWITCH  V3
