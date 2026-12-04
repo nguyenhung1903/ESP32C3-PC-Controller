@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <WebServer.h>
-#include <LittleFS.h>
 
 #include "src/modules/relay/relay.h"
 #include "src/modules/led/led.h"
@@ -14,15 +13,6 @@ WebServer server(80);
 
 void setup() {
     Serial.begin(115200);
-
-    // Filesystem
-    if (!LittleFS.begin(true)) {
-        Serial.println("LittleFS initialization failed");
-        return;
-    }
-
-    File root = LittleFS.open("/");
-
 
     // Hardware
     initLED();

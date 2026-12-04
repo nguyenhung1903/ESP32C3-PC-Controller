@@ -1,176 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
+
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Power Panel</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/style.css">
+
+
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="ESP32-C3 PC Power Control Panel">
+
+<title>PC Power Panel</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+<!-- Stylesheet -->
+<link rel="stylesheet" href="./css/style.css">
 
 </head>
 
 
 <body>
 
+
 <div class="container">
 
-    <div class="masthead">
-        <div class="masthead-mark">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2v8" stroke="#4fd1e8" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M6.5 6.5a7.5 7.5 0 1 0 11 0" stroke="#4fd1e8" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-        </div>
-        <div class="masthead-text">
-            <h1>PC Power Panel</h1>
-            <p>ESP32-C3 &middot; Remote Control</p>
-        </div>
-    </div>
 
+<!-- Header -->
+<header class="masthead">
 
-    <!-- =========================
-         Connection Information
-         ========================= -->
+<div class="masthead-mark">
+<svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+<path
+                    d="M12 2v8"
+                    stroke="#4fd1e8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
 
-    <div class="panel">
+<path
+                    d="M6.5 6.5a7.5 7.5 0 1 0 11 0"
+                    stroke="#4fd1e8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
+</svg>
+</div>
 
-        <p class="panel-label">Connection</p>
+<div class="masthead-text">
+<h1>PC Power Panel</h1>
+<p>ESP32-C3 · Remote Control</p>
+</div>
 
-        <div class="row">
-            <span class="row-label">Wi-Fi</span>
-            <span class="led status-on">Connected</span>
-        </div>
+</header>
 
-        <div class="row">
-            <span class="row-label">IP address</span>
-            <span class="row-value">)rawliteral";
+<!-- Connection Information -->
+<section class="panel">
 
-  html += WiFi.localIP().toString();
+<p class="panel-label">Connection</p>
 
-  html += R"rawliteral(</span>
-        </div>
+<div class="row">
+<span class="row-label">Wi-Fi</span>
 
-        <div class="row">
-            <span class="row-label">PC status</span>
-            <span
-                id="pc-status"
-                class="led )rawliteral";
+<span id="wifi-status" class="led status-off">
+Disconnected
+</span>
+</div>
 
-  html += getPCStatusClass(pcStatus);
+<div class="row">
+<span class="row-label">IP address</span>
 
-  html += R"rawliteral(">)rawliteral";
+<span id="ip-address" class="row-value">
+--
+</span>
+</div>
 
-  html += getPCStatusLabel(pcStatus);
+<div class="row">
+<span class="row-label">PC status</span>
 
-  html += R"rawliteral(</span>
-        </div>
+<span id="pc-status" class="led status-off">
+Unknown
+</span>
+</div>
 
-    </div>
+</section>
 
+<!-- Relay 1 - PC Power Button -->
+<section class="panel">
 
-    <!-- =========================
-         Relay 1 - PC Power Button
-         ========================= -->
+<p class="panel-label">Power Button</p>
 
-    <div class="panel">
+<div class="relay-head">
 
-        <p class="panel-label">Power Button</p>
+<div>
+<div class="relay-name">
+PC power button
+</div>
 
-        <div class="relay-head">
-            <div>
-                <div class="relay-name">PC power button</div>
-                <p class="relay-sub">Momentary press &middot; relay 1</p>
-            </div>
-            <span
-                id="relay1-status"
-                class="led )rawliteral";
+<p class="relay-sub">
+Momentary press · relay 1
+</p>
+</div>
 
-  html += relay1Held
-              ? "status-pressing\">Pressing"
-              : "status-off\">Ready";
+<span id="relay1-status" class="led status-off">
+Ready
+</span>
 
-  html += R"rawliteral(
-            </span>
-        </div>
+</div>
 
-        <div class="relay1-actions">
+<div class="relay1-actions">
 
-            <button
+<button
                 id="relay1-press-button"
                 class="toggle-button button-press"
-                onclick="pressRelay1(false)"
-            >Turn on PC</button>
+                type="button"
+            >
+Turn on PC
+</button>
 
-            <button
+<button
                 id="relay1-hold-button"
                 class="toggle-button button-hold"
-                onclick="pressRelay1(true)"
-            >Force shutdown (5s)</button>
+                type="button"
+            >
+Force shutdown (5s)
+</button>
 
-        </div>
+</div>
 
-    </div>
+</section>
 
+<!-- Relay 2 - Fan LED -->
+<section class="panel">
 
-    <!-- =========================
-         Relay 2 - Quat
-         ========================= -->
+<p class="panel-label">Fan LED</p>
 
-    <div class="panel">
+<div class="relay2-row">
 
-        <p class="panel-label">Fan LED</p>
+<div>
+<div class="relay-name">
+Relay 2 (Fan LED)
+</div>
 
-        <div class="relay2-row">
-            <div>
-                <div class="relay-name">Relay 2 (Fan LED)</div>
-                <p class="relay-sub">
-                    Status:
-                    <span
-                        id="relay2-status"
-                        class=")rawliteral";
+<p class="relay-sub">
+Status:
 
-  html += relay2State
-              ? "status-on\">ON"
-              : "status-off\">OFF";
+<span id="relay2-status" class="status-off">
+OFF
+</span>
+</p>
+</div>
 
-  html += R"rawliteral(
-                    </span>
-                </p>
-            </div>
-
-            <button
+<button
                 id="relay2-button"
-                class="toggle-button )rawliteral";
+                class="toggle-button button-off"
+                type="button"
+            >
+TURN ON
+</button>
 
-  html += relay2State
-              ? "button-on"
-              : "button-off";
+</div>
 
-  html += R"rawliteral("
-                onclick="toggleRelay(2)"
-            >)rawliteral";
+</section>
 
-  html += relay2State
-              ? "TURN OFF"
-              : "TURN ON";
-
-  html += R"rawliteral(
-            </button>
-        </div>
-
-    </div>
-
-    <p class="footer-note">ESP32-C3 &middot; local network only</p>
+<!-- Footer -->
+<footer class="footer-note">
+ESP32-C3 · local network only
+</footer>
 
 </div>
 
 
-<!-- =================================================
-     JavaScript
-     ================================================= -->
+<!-- JavaScript -->
 
-<script src="./js/app.js"></script>
+
+<script src="./js/app.js" defer></script>
+
+
 </body>
 </html>

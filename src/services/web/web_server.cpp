@@ -10,24 +10,12 @@
 #include "../blynk/blynk_service.h"
 #include "../api/relay_api.h"
 
-static void sendFile(
-    WebServer& server,
-    const char* path,
-    const char* contentType
-) {
-    File file = LittleFS.open(path, "r");
-
-    if (!file || file.isDirectory()) {
-        server.send(404, "text/plain", "File not found");
-        return;
-    }
-
-    server.streamFile(file, contentType);
-    file.close();
-}
+#include "../../www/index.h"
+#include "../../www/js/app.h"
+#include "../../www/css/style.h"
 
 static void handleDashboard(WebServer& server) {
-    sendFile(server, "/index.html", "text/html");
+    server.send(200, "text/html", INDEX_HTML);
 }
 
 static void handleSystemStatus(WebServer& server) {
@@ -104,21 +92,15 @@ void initWebServer(WebServer& server) {
 
     // Static files
     server.on("/css/style.css", [&server]() {
-        sendFile(server, "/css/style.css", "text/css");
+        server.send(200, "text/css", STYLE_CSS);
     });
 
     server.on("/js/app.js", [&server]() {
-        sendFile(
-            server,
-            "/js/app.js",
-            "application/javascript"
-        );
+        server.send(200, "application/javascript", APP_JS);
     });
 
     // 404
     server.onNotFound([&server]() {
-        server.send(404, "application/json",
-            R"({"success":false,"error":{"code":404,"message":"Not Found"}})"
-        );
+        server.send(404, "application/json", R"({"success":false,"error":{"code":404,"message":"Not Found"}})");
     });
 }
