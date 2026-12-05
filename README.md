@@ -174,7 +174,7 @@ ESP32-PC-Power-Panel/
 | `services/blynk/` | Blynk integration and synchronization |
 | `services/web/` | HTTP server and dashboard delivery |
 | `services/api/` | RESTful API endpoints |
-| `www/` | HTML, CSS, and JavaScript assets |
+| `data/` | HTML, CSS, and JavaScript assets |
 
 ---
 
@@ -238,11 +238,11 @@ Edit the files under `src/configs/` to match your ESP32-C3 board, GPIO assignmen
 3. Install the required libraries.
 4. Compile and upload the firmware.
 
-### 6. Upload Web Assets to LittleFS
+### 6. Upload Web Assets to LittleFS (Disabled)
 
-The web interface is stored in the `www/` directory.
+The web interface is stored in the `data/` directory.
 
-Upload the contents of `www/` to the ESP32 LittleFS filesystem using a compatible filesystem uploader.
+Upload the contents of `data/` to the ESP32 LittleFS filesystem using a compatible filesystem uploader.
 
 The resulting filesystem paths are:
 
@@ -252,7 +252,7 @@ The resulting filesystem paths are:
 /js/app.js
 ```
 
-**Important:** The `www/` directory is the local source directory. Files are accessed from the ESP32 using LittleFS paths, not the original computer directory.
+**Important:** The `data/` directory is the local source directory. Files are accessed from the ESP32 using LittleFS paths, not the original computer directory.
 
 ---
 
