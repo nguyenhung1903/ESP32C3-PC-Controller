@@ -2,6 +2,10 @@
 
 An ESP32-C3-based PC power control panel that provides remote power management, fan control, and PC status monitoring through a web dashboard and Blynk integration.
 
+![how-to-connect](./data/images/how-to-connect.png)
+
+Demo:
+
 ![Demo](./data/images/demo.png)
 
 ## Features
