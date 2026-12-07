@@ -6,7 +6,7 @@ An ESP32-C3-based PC power control panel that provides remote power management, 
 
 Demo:
 
-![demo](./data/images/demo.png)
+![Demo](./data/images/demo.png)
 
 ## Features
 
