@@ -128,7 +128,6 @@ void updateRelay(WebServer& server, int relayId) {
 
     bool state = doc["state"].as<bool>();
 
-    blinkLED(2);
     if (relayId == 2) {
         // relay2State = state;
         // digitalWrite(RELAY2_PIN, state ? RELAY_ON : RELAY_OFF);
