@@ -89,11 +89,21 @@ function renderPC(pc) {
         UNPLUGGED: "status-unplugged"
     };
 
+    
+    if (status === "ON") {
+        elements.relay1PressButton.disabled = true;
+        elements.relay1PressButton.textContent = "PC is on";
+    } else {
+        elements.relay1PressButton.disabled = false;
+        elements.relay1PressButton.textContent = "Turn on PC";
+    }
+
     setStatus(
         elements.pcStatus,
         status,
         statusClasses[status] || "status-error"
     );
+
 }
 
 function renderRelay1(relay) {

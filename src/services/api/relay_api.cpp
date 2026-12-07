@@ -2,6 +2,7 @@
 #include <ArduinoJson.h>
 
 #include "../../modules/relay/relay.h"
+#include "../../modules/led/led.h"
 #include "../../configs/esp.h"
 #include "../../configs/config.h"
 
@@ -82,15 +83,17 @@ void pressRelay(WebServer& server, int relayId) {
         return;
     }
 
-    // Press relay
-    digitalWrite(RELAY1_PIN, RELAY_ON);
-    relay1Held = true;
+    // blinkLED(2);
 
-    delay(duration);
+    // // Press relay
+    // digitalWrite(RELAY1_PIN, RELAY_ON);
+    // relay1Held = true;
 
-    // Release relay
-    digitalWrite(RELAY1_PIN, RELAY_OFF);
-    relay1Held = false;
+    // delay(duration);
+    // // Release relay
+    // digitalWrite(RELAY1_PIN, RELAY_OFF);
+    // relay1Held = false;
+    relay1Press(duration);
 
     JsonDocument response;
     response["success"] = true;
@@ -125,9 +128,11 @@ void updateRelay(WebServer& server, int relayId) {
 
     bool state = doc["state"].as<bool>();
 
+    blinkLED(2);
     if (relayId == 2) {
-        relay2State = state;
-        digitalWrite(RELAY2_PIN, state ? RELAY_ON : RELAY_OFF);
+        // relay2State = state;
+        // digitalWrite(RELAY2_PIN, state ? RELAY_ON : RELAY_OFF);
+        relay2Set(state);
     } else {
         server.send(400, "application/json",
                     R"({"success":false,"message":"Relay does not support PUT"})");

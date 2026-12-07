@@ -1,5 +1,8 @@
-#define RELAY_ON  LOW
-#define RELAY_OFF HIGH
+// #define RELAY_ON  LOW
+// #define RELAY_OFF HIGH
+
+#define RELAY_ON  HIGH
+#define RELAY_OFF LOW
 
 // =========================
 // Relay 1 - Nut nguon PC (momentary press)
